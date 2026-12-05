@@ -1,0 +1,20 @@
+# Uso: kubectl apply -f argocd/application.yml
+# Este archivo queda FUERA de la carpeta k8s/ para que Argo CD no lo sincronice a sí mismo.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hola-gitops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Vik-tor39/hola-gitops.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
